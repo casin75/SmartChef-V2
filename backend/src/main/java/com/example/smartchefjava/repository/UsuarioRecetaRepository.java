@@ -16,6 +16,10 @@ public interface UsuarioRecetaRepository extends JpaRepository<UsuarioReceta, In
                                                                       LocalDateTime hasta);
 
     boolean existsByUsuarioIdAndRecetaId(Integer usuarioId, Integer recetaId);
+
+    // RN-07: ¿ya hay un registro ese día en ese momento (desayuno, comida o cena)?
+    boolean existsByUsuarioIdAndTipoAndFechaBetween(Integer usuarioId, Integer tipo,
+                                                    LocalDateTime desde, LocalDateTime hasta);
     // ¿Alguien ha cocinado ya esta receta? (entonces no se puede borrar)
     boolean existsByRecetaId(Integer recetaId);
     // JOIN FETCH para el historial (sin N+1)
@@ -35,6 +39,17 @@ public interface UsuarioRecetaRepository extends JpaRepository<UsuarioReceta, In
            ORDER BY COUNT(ur) DESC
            """)
     List<RecetaPopularView> recetasMasRegistradas();
+
+    // Informe: recetas más cocinadas entre dos fechas
+    @Query("""
+           SELECT r.id AS recetaId, r.nombre AS nombre, COUNT(ur) AS veces
+           FROM UsuarioReceta ur JOIN ur.receta r
+           WHERE ur.fecha BETWEEN :desde AND :hasta
+           GROUP BY r.id, r.nombre
+           ORDER BY COUNT(ur) DESC
+           """)
+    List<RecetaPopularView> recetasMasCocinadasEntre(@Param("desde") LocalDateTime desde,
+                                                     @Param("hasta") LocalDateTime hasta);
 
     // Q3 · Nativa con DATE_TRUNC / TO_CHAR para informe mensual
     @Query(value = """

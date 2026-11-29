@@ -1,0 +1,693 @@
+{
+  "info": {
+    "_postman_id": "bb6fe50b-2e76-4262-b560-daaff1c56683",
+    "name": "Endpoints de negocio (peticiones para Postman)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60477475",
+    "_collection_link": "https://go.postman.co/collection/60477475-bb6fe50b-2e76-4262-b560-daaff1c56683?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Buscar ingredientes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/ingredientes?texto=a&page=0&size=5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "ingredientes"
+          ],
+          "query": [
+            {
+              "key": "texto",
+              "value": "a"
+            },
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ver mi despensa",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/despensa?usuarioId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "despensa"
+          ],
+          "query": [
+            {
+              "key": "usuarioId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Añadir a la despensa",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"cantidad\": 800, \"caducidad\": \"2026-12-20\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/despensa/3?usuarioId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "despensa",
+            "3"
+          ],
+          "query": [
+            {
+              "key": "usuarioId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Quitar de la despensa (cantidad 0)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"cantidad\": 800, \"caducidad\": \"2026-12-20\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/despensa/3?usuarioId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "despensa",
+            "3"
+          ],
+          "query": [
+            {
+              "key": "usuarioId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Error 400 · falta usuarioId",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/despensa?usuarioId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "despensa"
+          ],
+          "query": [
+            {
+              "key": "usuarioId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Error 404 · ingrediente que no existe",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"cantidad\": 800, \"caducidad\": \"2026-12-20\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/despensa/3?usuarioId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "despensa",
+            "3"
+          ],
+          "query": [
+            {
+              "key": "usuarioId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar con una lista de ingrediente",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"ingredientes\": [1, 2, 3, 4, 5] }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/recetas/buscar-por-ingredientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "recetas",
+            "buscar-por-ingredientes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar con mi despensa",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"ingredientes\": [1, 2, 3, 4, 5] }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/recetas/buscar-por-ingredientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "recetas",
+            "buscar-por-ingredientes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Error 422 · sin usuario ni lista",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"ingredientes\": [1, 2, 3, 4, 5] }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/recetas/buscar-por-ingredientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "recetas",
+            "buscar-por-ingredientes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Añadir a la lista desde una receta",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"usuarioId\": 1, \"recetaId\": 3, \"raciones\": 2 }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/listas-compra/desde-receta",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "listas-compra",
+            "desde-receta"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Error 400 · más de 12 raciones",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"usuarioId\": 1, \"recetaId\": 3, \"raciones\": 2 }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/listas-compra/desde-receta",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "listas-compra",
+            "desde-receta"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Error 422 · comprar algo que no está en la lista",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"comprados\": [ { \"idIngrediente\": 10, \"cantidad\": 1 } ] }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/listas-compra/1/cerrar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "listas-compra",
+            "1",
+            "cerrar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cerrar la lista",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"comprados\": [ { \"idIngrediente\": 10, \"cantidad\": 1 } ] }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/listas-compra/1/cerrar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "listas-compra",
+            "1",
+            "cerrar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Error 422 · cerrar sin lista abierta",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"comprados\": [ { \"idIngrediente\": 10, \"cantidad\": 1 } ] }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/listas-compra/1/cerrar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "listas-compra",
+            "1",
+            "cerrar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ver mis colecciones",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/despensa?usuarioId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "despensa"
+          ],
+          "query": [
+            {
+              "key": "usuarioId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Guardar receta en colección",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/colecciones/Para el taper/recetas/2?usuarioId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "colecciones",
+            "Para el taper",
+            "recetas",
+            "2"
+          ],
+          "query": [
+            {
+              "key": "usuarioId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Error 409 · receta ya en la colección",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/colecciones/Para el taper/recetas/2?usuarioId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "colecciones",
+            "Para el taper",
+            "recetas",
+            "2"
+          ],
+          "query": [
+            {
+              "key": "usuarioId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Registrar comida",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"usuarioId\": 1, \"recetaId\": 3, \"fecha\": \"2026-11-29\", \"momento\": 2, \"descontarDespensa\": true }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/registros",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "registros"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Error 409 · ya hay comida ese día",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"usuarioId\": 1, \"recetaId\": 3, \"fecha\": \"2026-11-29\", \"momento\": 2, \"descontarDespensa\": true }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/registros",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "registros"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Error 422 · fecha futura",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"usuarioId\": 1, \"recetaId\": 3, \"fecha\": \"2027-01-19\", \"momento\": 2, \"descontarDespensa\": true }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/registros",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "registros"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Mi semana",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/despensa?usuarioId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "despensa"
+          ],
+          "query": [
+            {
+              "key": "usuarioId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Recetas populares",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/despensa?usuarioId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "despensa"
+          ],
+          "query": [
+            {
+              "key": "usuarioId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

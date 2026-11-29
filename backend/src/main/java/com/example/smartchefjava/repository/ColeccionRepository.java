@@ -23,4 +23,13 @@ public interface ColeccionRepository extends JpaRepository<Coleccion, Integer> {
            WHERE c.usuario.id = :usuarioId
            """)
     List<Coleccion> buscarConRecetas(@Param("usuarioId") Integer usuarioId);
+
+    // Informe: recetas más guardadas en colecciones
+    @Query("""
+           SELECT r.id AS recetaId, r.nombre AS nombre, COUNT(c) AS veces
+           FROM Coleccion c JOIN c.recetas r
+           GROUP BY r.id, r.nombre
+           ORDER BY COUNT(c) DESC
+           """)
+    List<UsuarioRecetaRepository.RecetaPopularView> recetasMasGuardadas();
 }

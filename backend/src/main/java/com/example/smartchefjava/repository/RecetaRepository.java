@@ -46,6 +46,14 @@ public interface RecetaRepository extends JpaRepository<Receta, Integer> {
            """)
     Optional<Receta> buscarDetalleConIngredientes(@Param("id") Integer id);
 
+    // Todas las recetas con sus ingredientes en una sola consulta (búsqueda por ingredientes)
+    @Query("""
+           SELECT DISTINCT r FROM Receta r
+           JOIN FETCH r.ingredientes ri
+           JOIN FETCH ri.ingrediente
+           """)
+    List<Receta> buscarTodasConIngredientes();
+
     // Q8 alternativa con @EntityGraph
     @EntityGraph(attributePaths = {"fotos"})
     Optional<Receta> findWithFotosById(Integer id);

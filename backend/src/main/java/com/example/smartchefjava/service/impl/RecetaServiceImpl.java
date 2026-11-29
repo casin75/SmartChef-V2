@@ -1,21 +1,26 @@
 package com.example.smartchefjava.service.impl;
 
+import com.example.smartchefjava.dto.request.BusquedaIngredientesRequest;
 import com.example.smartchefjava.dto.request.IngredienteRecetaRequest;
 import com.example.smartchefjava.dto.request.RecetaRequest;
+import com.example.smartchefjava.dto.response.PropuestaRecetaResponse;
 import com.example.smartchefjava.dto.response.RecetaDetalleResponse;
 import com.example.smartchefjava.dto.response.RecetaResumenResponse;
 import com.example.smartchefjava.exception.ConflictoException;
 import com.example.smartchefjava.exception.RecursoNoEncontradoException;
 import com.example.smartchefjava.exception.ReglaNegocioException;
 import com.example.smartchefjava.mapper.RecetaMapper;
+import com.example.smartchefjava.modelos.Despensa;
 import com.example.smartchefjava.modelos.Foto;
 import com.example.smartchefjava.modelos.Ingrediente;
 import com.example.smartchefjava.modelos.Paso;
 import com.example.smartchefjava.modelos.Receta;
 import com.example.smartchefjava.modelos.RecetaIngrediente;
+import com.example.smartchefjava.repository.DespensaRepository;
 import com.example.smartchefjava.repository.IngredienteRepository;
 import com.example.smartchefjava.repository.RecetaRepository;
 import com.example.smartchefjava.repository.UsuarioRecetaRepository;
+import com.example.smartchefjava.repository.UsuarioRepository;
 import com.example.smartchefjava.service.RecetaService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,8 +29,16 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -36,6 +49,8 @@ public class RecetaServiceImpl implements RecetaService {
   private final RecetaRepository recetaRepository;
   private final IngredienteRepository ingredienteRepository;
   private final UsuarioRecetaRepository usuarioRecetaRepository;
+  private final DespensaRepository despensaRepository;
+  private final UsuarioRepository usuarioRepository;
   private final RecetaMapper recetaMapper;
 
   @Override
@@ -124,7 +139,74 @@ public class RecetaServiceImpl implements RecetaService {
     log.info("Receta eliminada: id={}", id);
   }
 
+  // RN-04: solo recetas con más del 50 % de sus ingredientes, ordenadas por % y diciendo lo que falta
+  @Override
+  public List<PropuestaRecetaResponse> buscarPorIngredientes(BusquedaIngredientesRequest peticion) {
+    boolean conLista = peticion.ingredientes() != null && !peticion.ingredientes().isEmpty();
+
+    if (!conLista && peticion.usuarioId() == null) {
+      throw new ReglaNegocioException("Indica un usuario para usar su despensa o una lista de ingredientes");
+    }
+
+    // Todas las recetas con sus ingredientes en una sola consulta
+    Map<Integer, Receta> recetas = new HashMap<>();
+    for (Receta receta : recetaRepository.buscarTodasConIngredientes()) {
+      recetas.put(receta.getId(), receta);
+    }
+
+    List<PropuestaRecetaResponse> propuestas = new ArrayList<>();
+
+    if (conLista) {
+      // Con una lista: calculo el porcentaje de cada receta aquí
+      Set<Integer> tengo = new HashSet<>(peticion.ingredientes());
+      for (Receta receta : recetas.values()) {
+        int total = receta.getIngredientes().size();
+        int disponibles = 0;
+        for (RecetaIngrediente ri : receta.getIngredientes()) {
+          if (tengo.contains(ri.getIngrediente().getId())) {
+            disponibles++;
+          }
+        }
+        BigDecimal porcentaje = BigDecimal.valueOf(100.0 * disponibles / total).setScale(2, RoundingMode.HALF_UP);
+        if (porcentaje.compareTo(BigDecimal.valueOf(50)) > 0) {
+          propuestas.add(new PropuestaRecetaResponse(receta.getId(), receta.getNombre(), porcentaje, faltan(receta, tengo)));
+        }
+      }
+      propuestas.sort(Comparator.comparing(PropuestaRecetaResponse::porcentaje).reversed());
+
+    } else {
+      // Con la despensa: la consulta nativa ya filtra (> 50 %, sin caducados) y ordena
+      usuarioRepository.findById(peticion.usuarioId())
+        .orElseThrow(() -> new RecursoNoEncontradoException("No existe el usuario con id " + peticion.usuarioId()));
+
+      Set<Integer> tengo = new HashSet<>();
+      for (Despensa d : despensaRepository.findByUsuarioIdOrderByCaducidadAsc(peticion.usuarioId())) {
+        if (d.getCaducidad() == null || !d.getCaducidad().isBefore(LocalDate.now())) {
+          tengo.add(d.getIngrediente().getId());
+        }
+      }
+
+      for (RecetaRepository.RecetaCoincidenciaView fila : recetaRepository.buscarPorCoincidenciaConDespensa(peticion.usuarioId())) {
+        Receta receta = recetas.get(fila.getId());
+        propuestas.add(new PropuestaRecetaResponse(fila.getId(), fila.getNombre(), fila.getPorcentaje(), faltan(receta, tengo)));
+      }
+    }
+
+    return propuestas;
+  }
+
   // ---------- Métodos privados de ayuda ----------
+
+  // Nombres de los ingredientes de la receta que no tengo
+  private List<String> faltan(Receta receta, Set<Integer> tengo) {
+    List<String> faltan = new ArrayList<>();
+    for (RecetaIngrediente ri : receta.getIngredientes()) {
+      if (!tengo.contains(ri.getIngrediente().getId())) {
+        faltan.add(ri.getIngrediente().getNombre());
+      }
+    }
+    return faltan;
+  }
 
   // Trae la receta con sus pasos y sus ingredientes (JOIN FETCH, sin N+1)
   private Receta cargarDetalle(Integer id) {

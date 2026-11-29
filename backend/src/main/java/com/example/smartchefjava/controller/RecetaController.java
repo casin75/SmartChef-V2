@@ -1,6 +1,8 @@
 package com.example.smartchefjava.controller;
 
+import com.example.smartchefjava.dto.request.BusquedaIngredientesRequest;
 import com.example.smartchefjava.dto.request.RecetaRequest;
+import com.example.smartchefjava.dto.response.PropuestaRecetaResponse;
 import com.example.smartchefjava.dto.response.RecetaDetalleResponse;
 import com.example.smartchefjava.dto.response.RecetaResumenResponse;
 import com.example.smartchefjava.service.RecetaService;
@@ -21,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.util.List;
 
 @Tag(name = "Recetas", description = "Catálogo de recetas")
 @RestController
@@ -101,5 +104,17 @@ public class RecetaController {
   @ResponseStatus(HttpStatus.NO_CONTENT)                       // 204
   public void eliminar(@PathVariable Integer id) {
     recetaService.eliminar(id);
+  }
+
+  // POST /api/v1/recetas/buscar-por-ingredientes
+  @Operation(summary = "Proponer recetas según mi despensa o una lista de ingredientes (más del 50 %)")
+  @ApiResponses({
+    @ApiResponse(responseCode = "200", description = "Recetas propuestas, de más a menos coincidencia"),
+    @ApiResponse(responseCode = "404", description = "No existe el usuario", content = @Content),
+    @ApiResponse(responseCode = "422", description = "No se indica ni usuario ni lista", content = @Content)
+  })
+  @PostMapping("/buscar-por-ingredientes")
+  public List<PropuestaRecetaResponse> buscarPorIngredientes(@RequestBody BusquedaIngredientesRequest peticion) {
+    return recetaService.buscarPorIngredientes(peticion);
   }
 }

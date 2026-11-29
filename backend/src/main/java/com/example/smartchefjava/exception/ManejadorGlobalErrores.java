@@ -6,6 +6,8 @@ import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -80,6 +82,20 @@ public class ManejadorGlobalErrores {
   public ProblemDetail campoNoExiste(PropertyReferenceException e) {
     return construir(HttpStatus.BAD_REQUEST, "Parámetro no válido",
       "No se puede ordenar por '" + e.getPropertyName() + "'");
+  }
+
+  // Falta un parámetro obligatorio (?usuarioId=)
+  @ExceptionHandler(MissingServletRequestParameterException.class)
+  public ProblemDetail faltaParametro(MissingServletRequestParameterException e) {
+    return construir(HttpStatus.BAD_REQUEST, "Falta un parámetro",
+      "Falta el parámetro '" + e.getParameterName() + "'");
+  }
+
+  // Un método que esa ruta no tiene (PUT /api/v1/recetas sin id)
+  @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+  public ProblemDetail metodoNoPermitido(HttpRequestMethodNotSupportedException e) {
+    return construir(HttpStatus.METHOD_NOT_ALLOWED, "Método no permitido",
+      "La ruta no admite " + e.getMethod());
   }
 
   // Una restricción de la base de datos que se nos ha escapado

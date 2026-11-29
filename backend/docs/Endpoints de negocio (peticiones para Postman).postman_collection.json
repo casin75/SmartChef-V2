@@ -76,7 +76,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{ \"cantidad\": 800, \"caducidad\": \"2026-12-20\" }",
+          "raw": "{ \"cantidad\": 800, \"caducidad\": \"2027-12-20\" }",
           "options": {
             "raw": {
               "language": "json"
@@ -113,7 +113,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{ \"cantidad\": 800, \"caducidad\": \"2026-12-20\" }",
+          "raw": "{ \"cantidad\": 0 }",
           "options": {
             "raw": {
               "language": "json"
@@ -149,7 +149,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/api/v1/despensa?usuarioId=1",
+          "raw": "http://localhost:8080/api/v1/despensa",
           "protocol": "http",
           "host": [
             "localhost"
@@ -159,12 +159,6 @@
             "api",
             "v1",
             "despensa"
-          ],
-          "query": [
-            {
-              "key": "usuarioId",
-              "value": "1"
-            }
           ]
         }
       },
@@ -177,7 +171,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{ \"cantidad\": 800, \"caducidad\": \"2026-12-20\" }",
+          "raw": "{ \"cantidad\": 5 }",
           "options": {
             "raw": {
               "language": "json"
@@ -185,7 +179,7 @@
           }
         },
         "url": {
-          "raw": "http://localhost:8080/api/v1/despensa/3?usuarioId=1",
+          "raw": "http://localhost:8080/api/v1/despensa/999?usuarioId=1",
           "protocol": "http",
           "host": [
             "localhost"
@@ -195,7 +189,7 @@
             "api",
             "v1",
             "despensa",
-            "3"
+            "999"
           ],
           "query": [
             {
@@ -245,7 +239,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{ \"ingredientes\": [1, 2, 3, 4, 5] }",
+          "raw": "{ \"usuarioId\": 1 }",
           "options": {
             "raw": {
               "language": "json"
@@ -276,7 +270,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{ \"ingredientes\": [1, 2, 3, 4, 5] }",
+          "raw": "{}",
           "options": {
             "raw": {
               "language": "json"
@@ -338,7 +332,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{ \"usuarioId\": 1, \"recetaId\": 3, \"raciones\": 2 }",
+          "raw": "{ \"usuarioId\": 1, \"recetaId\": 3, \"raciones\": 20 }",
           "options": {
             "raw": {
               "language": "json"
@@ -401,7 +395,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{ \"comprados\": [ { \"idIngrediente\": 10, \"cantidad\": 1 } ] }",
+          "raw": "{ \"comprados\": [ { \"idIngrediente\": 9, \"cantidad\": 6, \"caducidad\": \"2026-12-12\" } ] }",
           "options": {
             "raw": {
               "language": "json"
@@ -464,7 +458,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/api/v1/despensa?usuarioId=1",
+          "raw": "http://localhost:8080/api/v1/colecciones?usuarioId=1",
           "protocol": "http",
           "host": [
             "localhost"
@@ -473,7 +467,7 @@
           "path": [
             "api",
             "v1",
-            "despensa"
+            "colecciones"
           ],
           "query": [
             {
@@ -641,7 +635,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/api/v1/despensa?usuarioId=1",
+          "raw": "http://localhost:8080/api/v1/registros/semana?usuarioId=1&fecha=2026-11-29",
           "protocol": "http",
           "host": [
             "localhost"
@@ -650,12 +644,17 @@
           "path": [
             "api",
             "v1",
-            "despensa"
+            "registros",
+            "semana"
           ],
           "query": [
             {
               "key": "usuarioId",
               "value": "1"
+            },
+            {
+              "key": "fecha",
+              "value": "2026-11-29"
             }
           ]
         }
@@ -668,7 +667,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/api/v1/despensa?usuarioId=1",
+          "raw": "http://localhost:8080/api/v1/informes/recetas-populares?desde=2026-01-01&hasta=2026-12-31",
           "protocol": "http",
           "host": [
             "localhost"
@@ -677,12 +676,17 @@
           "path": [
             "api",
             "v1",
-            "despensa"
+            "informes",
+            "recetas-populares"
           ],
           "query": [
             {
-              "key": "usuarioId",
-              "value": "1"
+              "key": "desde",
+              "value": "2026-01-01"
+            },
+            {
+              "key": "hasta",
+              "value": "2026-12-31"
             }
           ]
         }

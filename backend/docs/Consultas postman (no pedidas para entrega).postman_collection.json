@@ -1,0 +1,418 @@
+{
+  "info": {
+    "_postman_id": "ef998c54-6cc5-4dfd-9ca0-6e8c28ec75b0",
+    "name": "Consultas postman (no pedidas para entrega)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60477475",
+    "_collection_link": "https://go.postman.co/collection/60477475-ef998c54-6cc5-4dfd-9ca0-6e8c28ec75b0?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Consultas postman (no pedidas para entrega)",
+      "item": [
+        {
+          "name": "Error 409 · nombre repetido",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Tortilla de patatas\",\r\n  \"descripcion\": \"Jugosa por dentro\",\r\n  \"dificultad\": 2,\r\n  \"tiempo\": 40,\r\n  \"raciones\": 4,\r\n  \"pasos\": [\"Pelar y cortar las patatas\", \"Freírlas\", \"Batir los huevos y cuajar\"],\r\n  \"ingredientes\": [\r\n    { \"idIngrediente\": 1, \"cantidad\": 500 },\r\n    { \"idIngrediente\": 2, \"cantidad\": 4 }\r\n  ],\r\n  \"fotos\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/recetas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "recetas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear receta",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Tortilla de patatas\",\r\n  \"descripcion\": \"Jugosa por dentro\",\r\n  \"dificultad\": 2,\r\n  \"tiempo\": 40,\r\n  \"raciones\": 4,\r\n  \"pasos\": [\"Pelar y cortar las patatas\", \"Freírlas\", \"Batir los huevos y cuajar\"],\r\n  \"ingredientes\": [\r\n    { \"idIngrediente\": 1, \"cantidad\": 500 },\r\n    { \"idIngrediente\": 2, \"cantidad\": 4 }\r\n  ],\r\n  \"fotos\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/recetas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "recetas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar recetas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/recetas?nombre=tortilla",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "recetas"
+              ],
+              "query": [
+                {
+                  "key": "nombre",
+                  "value": "tortilla"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver detalle",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/recetas/{id}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Editar receta",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Tortilla de patatas\",\r\n  \"descripcion\": \"Jugosa por dentro\",\r\n  \"dificultad\": 2,\r\n  \"tiempo\": 35,\r\n  \"raciones\": 4,\r\n  \"pasos\": [\"Pelar y cortar las patatas\", \"Freírlas\", \"Batir los huevos y cuajar\"],\r\n  \"ingredientes\": [\r\n    { \"idIngrediente\": 1, \"cantidad\": 500 },\r\n    { \"idIngrediente\": 2, \"cantidad\": 4 }\r\n  ],\r\n  \"fotos\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/recetas/7",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "7"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Error 409 · borrar receta con historial",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/recetas/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Error 404 · ruta que no existe",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Error 400 · ordenar por campo que no existe",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Error 409 · editar con nombre de otra receta",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Ensalada César\",\r\n  \"descripcion\": \"Jugosa por dentro\",\r\n  \"dificultad\": 2,\r\n  \"tiempo\": 35,\r\n  \"raciones\": 4,\r\n  \"pasos\": [\"Pelar y cortar las patatas\", \"Freírlas\", \"Batir los huevos y cuajar\"],\r\n  \"ingredientes\": [\r\n    { \"idIngrediente\": 1, \"cantidad\": 500 },\r\n    { \"idIngrediente\": 2, \"cantidad\": 4 }\r\n  ],\r\n  \"fotos\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/recetas/7",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "7"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Error 422 · ingrediente repetido",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Macarrones con tomate\",\r\n  \"descripcion\": \"Rápidos\",\r\n  \"dificultad\": 1,\r\n  \"tiempo\": 20,\r\n  \"raciones\": 2,\r\n  \"pasos\": [\"Cocer la pasta\", \"Añadir el tomate\"],\r\n  \"ingredientes\": [\r\n    { \"idIngrediente\": 1, \"cantidad\": 200 },\r\n    { \"idIngrediente\": 1, \"cantidad\": 100 }\r\n  ],\r\n  \"fotos\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/recetas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "recetas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Comprobar borrado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Pisto manchego\",\r\n  \"descripcion\": \"Verduras con tomate\",\r\n  \"dificultad\": 1,\r\n  \"tiempo\": 45,\r\n  \"raciones\": 4,\r\n  \"pasos\": [\"Cortar las verduras\", \"Pocharlas con tomate\"],\r\n  \"ingredientes\": [\r\n    { \"idIngrediente\": 1, \"cantidad\": 300 },\r\n    { \"idIngrediente\": 2, \"cantidad\": 2 }\r\n  ],\r\n  \"fotos\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/recetas/40",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "40"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar receta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/recetas/41",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "41"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear receta para borrar",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Pisto manchego\",\r\n  \"descripcion\": \"Verduras con tomate\",\r\n  \"dificultad\": 1,\r\n  \"tiempo\": 45,\r\n  \"raciones\": 4,\r\n  \"pasos\": [\"Cortar las verduras\", \"Pocharlas con tomate\"],\r\n  \"ingredientes\": [\r\n    { \"idIngrediente\": 1, \"cantidad\": 300 },\r\n    { \"idIngrediente\": 2, \"cantidad\": 2 }\r\n  ],\r\n  \"fotos\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/recetas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "recetas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Error 404 · receta que no existe",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/recetas/9999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Error 400 · id no válido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/recetas/abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Error 400 · datos no válidos",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"Sin nombre\",\r\n  \"dificultad\": 1,\r\n  \"tiempo\": 0,\r\n  \"raciones\": 2,\r\n  \"pasos\": [\"Paso\"],\r\n  \"ingredientes\": [\r\n    { \"idIngrediente\": 1, \"cantidad\": 100 }\r\n  ],\r\n  \"fotos\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/recetas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "recetas"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

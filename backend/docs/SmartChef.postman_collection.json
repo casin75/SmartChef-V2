@@ -1,0 +1,600 @@
+{
+  "info": {
+    "_postman_id": "3fc89544-0b21-4f4e-a079-d7f917ddcf94",
+    "name": "SmartChef",
+    "description": "Pruebas de la API de recetas de SmartChef. Arranca la app y ejecuta las carpetas en orden (o Run collection). Crear receta guarda el id en {{id}} y Borrar receta la elimina al final, así se puede repetir las veces que haga falta.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 · Funcionan",
+      "item": [
+        {
+          "name": "Crear receta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"id\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/recetas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recetas"
+              ]
+            },
+            "description": "Crea la receta y guarda su id en la variable {{id}} para las siguientes peticiones.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pisto manchego\",\n  \"descripcion\": \"Verduras pochadas con tomate\",\n  \"dificultad\": 1,\n  \"tiempo\": 45,\n  \"raciones\": 4,\n  \"pasos\": [\n    \"Cortar las verduras en dados\",\n    \"Pocharlas a fuego lento\",\n    \"Añadir el tomate y dejar reducir\"\n  ],\n  \"ingredientes\": [\n    {\n      \"idIngrediente\": 1,\n      \"cantidad\": 300\n    },\n    {\n      \"idIngrediente\": 2,\n      \"cantidad\": 2\n    }\n  ],\n  \"fotos\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listar recetas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/recetas?nombre=pisto&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recetas"
+              ],
+              "query": [
+                {
+                  "key": "nombre",
+                  "value": "pisto"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Ver detalle",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/recetas/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "{{id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Editar receta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"El tiempo ha cambiado\", () => pm.expect(pm.response.json().tiempo).to.eql(35));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/recetas/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "{{id}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pisto manchego\",\n  \"descripcion\": \"Verduras pochadas con tomate\",\n  \"dificultad\": 1,\n  \"tiempo\": 35,\n  \"raciones\": 4,\n  \"pasos\": [\n    \"Cortar las verduras en dados\",\n    \"Pocharlas a fuego lento\",\n    \"Añadir el tomate y dejar reducir\"\n  ],\n  \"ingredientes\": [\n    {\n      \"idIngrediente\": 1,\n      \"cantidad\": 300\n    },\n    {\n      \"idIngrediente\": 2,\n      \"cantidad\": 2\n    }\n  ],\n  \"fotos\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 · Errores",
+      "item": [
+        {
+          "name": "Error 409 · nombre repetido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/recetas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recetas"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pisto manchego\",\n  \"descripcion\": \"Verduras pochadas con tomate\",\n  \"dificultad\": 1,\n  \"tiempo\": 45,\n  \"raciones\": 4,\n  \"pasos\": [\n    \"Cortar las verduras en dados\",\n    \"Pocharlas a fuego lento\",\n    \"Añadir el tomate y dejar reducir\"\n  ],\n  \"ingredientes\": [\n    {\n      \"idIngrediente\": 1,\n      \"cantidad\": 300\n    },\n    {\n      \"idIngrediente\": 2,\n      \"cantidad\": 2\n    }\n  ],\n  \"fotos\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Error 409 · editar con el nombre de otra receta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/recetas/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "{{id}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ensalada César\",\n  \"descripcion\": \"Verduras pochadas con tomate\",\n  \"dificultad\": 1,\n  \"tiempo\": 45,\n  \"raciones\": 4,\n  \"pasos\": [\n    \"Cortar las verduras en dados\",\n    \"Pocharlas a fuego lento\",\n    \"Añadir el tomate y dejar reducir\"\n  ],\n  \"ingredientes\": [\n    {\n      \"idIngrediente\": 1,\n      \"cantidad\": 300\n    },\n    {\n      \"idIngrediente\": 2,\n      \"cantidad\": 2\n    }\n  ],\n  \"fotos\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Error 409 · borrar receta con historial",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/recetas/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "4"
+              ]
+            },
+            "description": "La receta 4 (Ensalada César) ya está en el historial de un usuario."
+          }
+        },
+        {
+          "name": "Error 422 · ingrediente repetido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/recetas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recetas"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Macarrones con tomate\",\n  \"descripcion\": \"Verduras pochadas con tomate\",\n  \"dificultad\": 1,\n  \"tiempo\": 45,\n  \"raciones\": 4,\n  \"pasos\": [\n    \"Cortar las verduras en dados\",\n    \"Pocharlas a fuego lento\",\n    \"Añadir el tomate y dejar reducir\"\n  ],\n  \"ingredientes\": [\n    {\n      \"idIngrediente\": 1,\n      \"cantidad\": 200\n    },\n    {\n      \"idIngrediente\": 1,\n      \"cantidad\": 100\n    }\n  ],\n  \"fotos\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Error 400 · datos no válidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Indica los campos que fallan\", () => pm.expect(pm.response.json().errores).to.have.property(\"tiempo\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/recetas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recetas"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"\",\n  \"descripcion\": \"Verduras pochadas con tomate\",\n  \"dificultad\": 1,\n  \"tiempo\": 0,\n  \"raciones\": 4,\n  \"pasos\": [\n    \"Cortar las verduras en dados\",\n    \"Pocharlas a fuego lento\",\n    \"Añadir el tomate y dejar reducir\"\n  ],\n  \"ingredientes\": [\n    {\n      \"idIngrediente\": 1,\n      \"cantidad\": 300\n    },\n    {\n      \"idIngrediente\": 2,\n      \"cantidad\": 2\n    }\n  ],\n  \"fotos\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Error 400 · id no válido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/recetas/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "abc"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Error 400 · ordenar por un campo que no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/recetas?sort=precio",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recetas"
+              ],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "precio"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Error 404 · receta que no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/recetas/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "9999"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Error 404 · ruta que no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/nada",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "nada"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 · Borrar",
+      "item": [
+        {
+          "name": "Borrar receta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/recetas/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "{{id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Comprobar que se ha borrado (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/recetas/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recetas",
+                "{{id}}"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "id",
+      "value": ""
+    }
+  ]
+}

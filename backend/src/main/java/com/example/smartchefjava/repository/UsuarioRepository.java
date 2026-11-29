@@ -25,4 +25,8 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
     // JOIN FETCH: usuario con sus colecciones
     @Query("SELECT u FROM Usuario u LEFT JOIN FETCH u.colecciones WHERE u.id = :id")
     Optional<Usuario> buscarConColecciones(@Param("id") Integer id);
+
+    // JOIN FETCH: usuario con su lista de la compra
+    @Query("SELECT u FROM Usuario u LEFT JOIN FETCH u.listaCompra WHERE u.id = :id")
+    Optional<Usuario> buscarConListaCompra(@Param("id") Integer id);
 }

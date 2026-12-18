@@ -5,6 +5,7 @@ import com.example.smartchefjava.modelos.Receta;
 import com.example.smartchefjava.modelos.Usuario;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceUnitUtil;
+import com.example.smartchefjava.modelos.Rol;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,9 +1,6 @@
 package com.example.smartchefjava.repository;
 
-import com.example.smartchefjava.modelos.Despensa;
-import com.example.smartchefjava.modelos.DespensaId;
-import com.example.smartchefjava.modelos.Ingrediente;
-import com.example.smartchefjava.modelos.Usuario;
+import com.example.smartchefjava.modelos.*;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceUnitUtil;
 import org.junit.jupiter.api.DisplayName;

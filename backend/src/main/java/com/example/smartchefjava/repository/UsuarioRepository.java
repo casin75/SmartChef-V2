@@ -1,5 +1,6 @@
 package com.example.smartchefjava.repository;
 
+import com.example.smartchefjava.modelos.Rol;
 import com.example.smartchefjava.modelos.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -14,9 +15,15 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 
     boolean existsByNombreIgnoreCase(String nombre);
 
-    List<Usuario> findByRol(Integer rol);
+  // Login: buscar por email sin importar mayúsculas
+  Optional<Usuario> findByEmailIgnoreCase(String email);
 
-    long countByRol(Integer rol);
+  // Registro: avisar antes de chocar con el UNIQUE de la tabla
+  boolean existsByEmailIgnoreCase(String email);
+
+  List<Usuario> findByRol(Rol rol);
+
+  long countByRol(Rol rol);
 
     // JOIN FETCH: usuario con sus preferencias (sin N+1)
     @Query("SELECT u FROM Usuario u LEFT JOIN FETCH u.preferencias WHERE u.id = :id")

@@ -30,12 +30,15 @@ CREATE TABLE ingrediente (
 
 -- 3 Tabla usuario
 CREATE TABLE usuario (
-    id SERIAL PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL,
-    contrasena VARCHAR(255) NOT NULL,
-    rol INT NOT NULL
+                       id SERIAL PRIMARY KEY,
+                       nombre VARCHAR(100) NOT NULL,
+                       email VARCHAR(120) NOT NULL UNIQUE,
+                       contrasena VARCHAR(255) NOT NULL,
+                       rol VARCHAR(20) NOT NULL,
+                       activo BOOLEAN NOT NULL DEFAULT TRUE,
+                       fecha_alta TIMESTAMP NOT NULL,
+                       CONSTRAINT chk_rol CHECK (rol IN ('ADMIN', 'CHEF', 'USUARIO'))
 );
-
 
 -- 4 Tabla preferencia
 CREATE TABLE preferencia (

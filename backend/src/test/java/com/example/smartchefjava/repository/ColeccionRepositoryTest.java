@@ -105,10 +105,10 @@ class ColeccionRepositoryTest {
 
     // ---------- Datos de prueba ----------
 
-    private Usuario guardarUsuario() {
-        return usuarioRepository.save(Usuario.builder()
-                .nombre("TEST usuario").contrasena("1234").rol(2).build());
-    }
+  private Usuario guardarUsuario() {
+    return usuarioRepository.save(Usuario.builder()
+      .nombre("TEST usuario").email("test@smartchef.es").contrasena("1234").rol(Rol.USUARIO).build());
+  }
 
     private void crearColeccionConReceta(Usuario usuario, String nombre) {
         Receta receta = recetaRepository.save(Receta.builder()

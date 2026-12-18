@@ -271,10 +271,11 @@ class RecetaRepositoryTest {
                 .kcal(new BigDecimal(kcal)).precio(new BigDecimal(precio)).build());
     }
 
-    private Usuario guardarUsuario() {
-        return usuarioRepository.save(Usuario.builder()
-                .nombre("TEST usuario").contrasena("1234").rol(2).build());
-    }
+  private Usuario guardarUsuario() {
+    return usuarioRepository.save(Usuario.builder()
+      .nombre("TEST usuario").email("test@smartchef.es").contrasena("1234").rol(Rol.USUARIO).build());
+  }
+
 
     private void guardarEnDespensa(Usuario usuario, Ingrediente ingrediente, LocalDate caducidad) {
         despensaRepository.save(Despensa.builder()
